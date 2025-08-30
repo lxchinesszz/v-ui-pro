@@ -41,21 +41,13 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  color: var(--color-white);
   font-size: 16px;
   font-stretch: condensed;
   text-align: center;
 }
 
-
-.layout :deep(.arco-layout-footer) {
-  height: 64px;
-  background-color: var(--color-primary-light-4);
-}
-
 .layout :deep(.arco-layout-sider) {
   width: 206px;
-  background-color: var(--color-primary-light-3);
 }
 
 .layout :deep(.arco-layout-content) {

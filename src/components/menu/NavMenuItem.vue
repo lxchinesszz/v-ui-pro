@@ -3,6 +3,7 @@
     <span>{{ title }}</span>
   </a-menu-item>
   <a-sub-menu v-else>
+    <template #icon><icon-apps></icon-apps></template>
     <template #title>
       <span>{{ title }}</span>
     </template>

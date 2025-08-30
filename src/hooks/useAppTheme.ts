@@ -1,4 +1,4 @@
-import {computed, toRefs} from "vue";
+import {computed} from "vue";
 import {useLocalStorage} from '@vueuse/core'
 import type {Theme} from "@/v-ui-type.ts";
 
@@ -6,7 +6,7 @@ import type {Theme} from "@/v-ui-type.ts";
 export const defaultTheme: Theme = {
     theme: 'light',
     themeColor: '#409eff',
-    layout: 'vertical',
+    layout: 'horizontal',
     watermark: true,
     tags: true,
     breadcrumb: true,
@@ -40,8 +40,6 @@ export function useAppTheme() {
         theme.value = defaultTheme;
     }
 
-    const themeRefs = toRefs(theme.value)
-
     const switchTheme = (themeType: 'light' | 'dark' | 'auto') => {
         if (themeType === 'auto') {
 
@@ -69,7 +67,7 @@ export function useAppTheme() {
     }
 
     return {
-        ...themeRefs, themeVisible, showAppTheme, hideAppTheme, resetAppTheme, switchTheme,
-        themeType,layoutType,switchLayout,sideCollapse,switchSideCollapse
+        themeVisible, showAppTheme, hideAppTheme, resetAppTheme, switchTheme,
+        themeType, layoutType, switchLayout, sideCollapse, switchSideCollapse
     }
 }

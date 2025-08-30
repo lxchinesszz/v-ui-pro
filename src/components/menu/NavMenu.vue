@@ -1,6 +1,10 @@
 <template>
   <div class="menu-demo">
-    <a-menu class="n-menu" mode="horizontal" :default-selected-keys="['1']" :trigger-props="triggerProps">
+    <!--水平,混合 'horizontal' | 'mixed'-->
+    <!--    垂直时候展示折叠按钮-->
+    <a-menu v-if="['horizontal','mixed'].includes(layoutType)" class="n-menu" mode="horizontal"
+            :default-selected-keys="['1']"
+            :trigger-props="triggerProps">
       <NavMenuItem v-for="route in routes" :route="route"/>
     </a-menu>
   </div>
@@ -10,7 +14,10 @@
 import type {TriggerProps} from "@arco-design/web-vue";
 import type {Route} from "@/v-ui-type.ts";
 import NavMenuItem from "@/components/menu/NavMenuItem.vue";
+import {useAppTheme} from "@/hooks/useAppTheme.ts";
 
+
+const {layoutType} = useAppTheme();
 
 const triggerProps: TriggerProps = {
   showArrow: false,

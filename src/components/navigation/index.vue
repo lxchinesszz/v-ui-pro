@@ -1,7 +1,7 @@
 <template>
   <div class="vertical-nav">
-    <div class="header-item header-logo" v-if="hasSlot('icon')">
-      <slot name="icon"/>
+    <div class="header-item header-logo" v-if="hasSlot('logo')">
+      <slot name="logo"/>
     </div>
     <div class="header-item header-nav">
       <slot/>
@@ -56,7 +56,6 @@ const {hasSlot} = useVue()
   .header-nav {
     flex: 2;
     box-sizing: border-box;
-    padding: 0 15px;
   }
 
   .header-actions {

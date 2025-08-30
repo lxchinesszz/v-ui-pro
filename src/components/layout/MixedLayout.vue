@@ -1,8 +1,13 @@
 <template>
   <div class="layout">
     <a-layout>
-      <a-layout-sider :collapsed="sideCollapse">
-        <slot name="side"/>
+      <a-layout-sider
+          breakpoint="lg"
+          :width="220"
+          :collapsed="sideCollapse">
+        <div class="side">
+          <slot name="side"/>
+        </div>
       </a-layout-sider>
       <a-layout class="layout">
         <a-layout-header>
@@ -29,10 +34,17 @@ const {sideCollapse} = useAppTheme();
 
 .layout {
   height: 100vh;
-  background-color: cadetblue;
+  //background-color: cadetblue;
+  box-sizing: border-box;
+
+  .side{
+    width: 100%;
+    height: 100vh;
+    overflow-y: auto;
+  }
 
   .site-content {
-    padding: 5px 10px;
+    box-sizing: border-box;
   }
 
   :deep(.arco-layout-sider) {
@@ -43,24 +55,24 @@ const {sideCollapse} = useAppTheme();
   .side-logo {
     height: 50px;
     width: 100%;
-    background-color: dimgrey;
+    //background-color: dimgrey;
     align-content: center;
   }
 
   .side-menu {
     flex: 1;
-    background-color: darkorange;
+    //background-color: darkorange;
   }
 
   :deep(.arco-layout-content) {
     height: calc(100vh - 50px);
-    background-color: rebeccapurple;
+    //background-color: rebeccapurple;
     padding: 0 !important;
   }
 
   :deep(.arco-layout-header) {
     height: 50px;
-    background-color: darkgreen;
+    //background-color: darkgreen;
   }
 }
 
@@ -69,24 +81,14 @@ const {sideCollapse} = useAppTheme();
   display: flex;
   flex-direction: column;
   justify-content: center;
-  color: var(--color-white);
   font-size: 16px;
   font-stretch: condensed;
   text-align: center;
 }
 
-
-.layout :deep(.arco-layout-footer) {
-  height: 64px;
-  background-color: var(--color-primary-light-4);
-}
-
-.layout :deep(.arco-layout-sider) {
-  width: 206px;
-  background-color: var(--color-primary-light-3);
-}
-
 .layout :deep(.arco-layout-content) {
-  background-color: rgb(var(--arcoblue-6));
+  height: calc(100vh - 50px);
+  box-sizing: border-box;
+  overflow-y: auto;
 }
 </style>

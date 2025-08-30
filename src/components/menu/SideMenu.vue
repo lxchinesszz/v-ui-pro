@@ -1,6 +1,9 @@
 <template>
   <div class="menu-demo">
-    <a-menu class="n-menu" :default-selected-keys="['1']" :trigger-props="triggerProps">
+    <div class="side-logo">
+      <slot name="logo" v-bind="{collapsed:sideCollapse}"/>
+    </div>
+    <a-menu class="n-menu" :collapsed="sideCollapse">
       <NavMenuItem v-for="route in routes" :route="route"/>
     </a-menu>
   </div>
@@ -9,7 +12,10 @@
 <script setup lang="ts">
 import NavMenuItem from "@/components/menu/NavMenuItem.vue";
 import type {Route} from "@/v-ui-type.ts";
+import {useAppTheme} from "@/hooks/useAppTheme.ts";
+import Logo from "@/components/logo/Logo.vue";
 
+const {sideCollapse} = useAppTheme();
 const routes: Route[] = [
   {
     path: '/dashboard',
@@ -238,9 +244,13 @@ const routes: Route[] = [
     ],
   },
 ]
-
 </script>
 
 <style scoped>
-
+.side-logo {
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 </style>
