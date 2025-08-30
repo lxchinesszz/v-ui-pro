@@ -1,0 +1,26 @@
+{
+  "name": "v-ui-pro",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc -b && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@vueuse/core": "^13.8.0",
+    "unplugin-auto-import": "^20.1.0",
+    "vue": "^3.5.18"
+  },
+  "devDependencies": {
+    "@arco-design/web-vue": "^2.57.0",
+    "@types/node": "^24.3.0",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "@vue/tsconfig": "^0.7.0",
+    "animate.css": "^4.1.1",
+    "typescript": "~5.8.3",
+    "vite": "^7.1.2",
+    "vue-tsc": "^3.0.5"
+  }
+}

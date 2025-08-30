@@ -1,0 +1,246 @@
+<template>
+  <div class="menu-demo">
+    <a-menu class="n-menu" :default-selected-keys="['1']" :trigger-props="triggerProps">
+      <NavMenuItem v-for="route in routes" :route="route"/>
+    </a-menu>
+  </div>
+</template>
+
+<script setup lang="ts">
+import NavMenuItem from "@/components/menu/NavMenuItem.vue";
+import type {Route} from "@/v-ui-type.ts";
+
+const routes: Route[] = [
+  {
+    path: '/dashboard',
+    title: '工作台',
+    children: [
+      {
+        path: '/dashboard/overview',
+        title: '总览',
+      },
+      {
+        path: '/dashboard/analysis',
+        title: '业务分析',
+        children: [
+          {
+            path: '/dashboard/analysis/supply',
+            title: '供应链分析',
+            children: [
+              {
+                path: '/dashboard/analysis/supply/procurement',
+                title: '采购趋势',
+                children: [
+                  {
+                    path: '/dashboard/analysis/supply/procurement/monthly',
+                    title: '月度趋势', // ⭐ 第5层
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    path: '/procurement',
+    title: '采购管理',
+    children: [
+      {
+        path: '/procurement/order',
+        title: '采购订单',
+        children: [
+          {
+            path: '/procurement/order/create',
+            title: '新建订单',
+          },
+          {
+            path: '/procurement/order/list',
+            title: '订单列表',
+            children: [
+              {
+                path: '/procurement/order/list/pending',
+                title: '待审核订单',
+                children: [
+                  {
+                    path: '/procurement/order/list/pending/detail',
+                    title: '订单详情', // ⭐ 第5层
+                  },
+                ],
+              },
+              {
+                path: '/procurement/order/list/completed',
+                title: '已完成订单',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        path: '/procurement/supplier',
+        title: '供应商管理',
+        children: [
+          {
+            path: '/procurement/supplier/list',
+            title: '供应商档案',
+            children: [
+              {
+                path: '/procurement/supplier/list/detail',
+                title: '档案详情',
+                children: [
+                  {
+                    path: '/procurement/supplier/list/detail/qualification',
+                    title: '资质信息',
+                    children: [
+                      {
+                        path: '/procurement/supplier/list/detail/qualification/license',
+                        title: '营业执照', // ⭐ 第5层
+                      },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            path: '/procurement/supplier/contract',
+            title: '合同管理',
+          },
+        ],
+      },
+    ],
+  },
+  {
+    path: '/sales',
+    title: '销售管理',
+    children: [
+      {
+        path: '/sales/order',
+        title: '销售订单',
+        children: [
+          {
+            path: '/sales/order/list',
+            title: '订单列表',
+            children: [
+              {
+                path: '/sales/order/list/pending',
+                title: '待发货',
+                children: [
+                  {
+                    path: '/sales/order/list/pending/dispatch',
+                    title: '调度单',
+                    children: [
+                      {
+                        path: '/sales/order/list/pending/dispatch/track',
+                        title: '运输跟踪', // ⭐ 第5层
+                      },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        path: '/sales/customer',
+        title: '客户管理',
+      },
+    ],
+  },
+  {
+    path: '/inventory',
+    title: '库存管理',
+    children: [
+      {
+        path: '/inventory/inbound',
+        title: '入库管理',
+        children: [
+          {
+            path: '/inventory/inbound/purchase',
+            title: '采购入库',
+            children: [
+              {
+                path: '/inventory/inbound/purchase/batch',
+                title: '批次入库',
+                children: [
+                  {
+                    path: '/inventory/inbound/purchase/batch/quality',
+                    title: '质检记录', // ⭐ 第5层
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        path: '/inventory/outbound',
+        title: '出库管理',
+      },
+    ],
+  },
+  {
+    path: '/finance',
+    title: '财务管理',
+    children: [
+      {
+        path: '/finance/payable',
+        title: '应付管理',
+        children: [
+          {
+            path: '/finance/payable/invoice',
+            title: '应付发票',
+          },
+          {
+            path: '/finance/payable/payment',
+            title: '付款管理',
+            children: [
+              {
+                path: '/finance/payable/payment/detail',
+                title: '付款详情',
+                children: [
+                  {
+                    path: '/finance/payable/payment/detail/voucher',
+                    title: '凭证信息',
+                    children: [
+                      {
+                        path: '/finance/payable/payment/detail/voucher/audit',
+                        title: '凭证审核', // ⭐ 第5层
+                      },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
+      {
+        path: '/finance/report',
+        title: '财务报表',
+      },
+    ],
+  },
+  {
+    path: '/system',
+    title: '系统管理',
+    children: [
+      {
+        path: '/system/user',
+        title: '用户管理',
+      },
+      {
+        path: '/system/role',
+        title: '角色权限',
+      },
+    ],
+  },
+]
+
+</script>
+
+<style scoped>
+
+</style>
